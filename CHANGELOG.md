@@ -2,6 +2,22 @@
 
 本文件记录 dsh-whale-persona 的所有重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 0.3.1 - 2026-12-13
+
+**修复：在 DeepSeek Harness 0.3.0-rc.1 上被兼容性预检整包拒绝（插件"消失"）。**
+
+### 修复
+
+- `package.json` 新增 `engines.dsh: ">=0.2.0-rc.2"`：0.2.0-rc.2 及以后的所有版本（含各 rc）都加载，**不设上界**。`engines.dsh` 存在时由它单独决定，`@deepseek-ai/dsh-*` 这类 peer 不再参与判定。
+- `peerDependencies` 同步去掉上界：`@deepseek-ai/dsh-system-prompt` 由 `^0.2.0-rc.2` 改为 `>=0.2.0-rc.2`——caret 在 0.x 上等价于 `<0.3.0-0`，正是它把 0.3.0-rc.1 挡在门外的直接原因；`@deepseek-ai/cordis` 由 `~4.0.4`（只允许 4.0.x，而 0.3.0-rc.1 自带 4.2.0）改为 `>=4.0.4`。
+- 新增**静默降级兜底**：`apply` 整体包在 try/catch 里，组装期会被调用的段文本 provider 也单独兜一层；`Config` 若拿不到 `.volatile()` 就退回普通字段；客户端 bundle 取不到 React、`configForms`、`slots`、`locale` 或表单方法缺失时，一律不注册插槽、不抛错。效果是：将来某个 Harness 版本改掉这些接口时，插件只是"没有人设"，不会让 Harness 报错或打不开。
+
+### 说明
+
+- 不设上界 + 静默降级 = 插件永远不会因为版本变化而阻止 Harness 启动；代价是不兼容时它自己"消失"，需要看 Harness 日志或手工排查。
+- 核对过 0.3.0-rc.1 的源码，本插件用到的接口全部仍在：`systemPrompt.section()/getSectionOrder()/interpolate`、`settings.configure()`、`loader/volatile-update`，以及客户端的 `configForms` 与 `conversation.input.right`、`settings.section` 两个插槽。
+- 版本号统一为 `0.3.1`，不再往后加。
+
 ## 0.3.0 - 2026-10-03
 
 **新增：人设正文可以在界面上直接改。** 输入栏那颗胶囊保持不变（仍是一颗按钮，零多余控件），编辑入口放在**设置 →「鲸鱼人设」**一页里。

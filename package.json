@@ -1,7 +1,7 @@
 {
   "name": "dsh-whale-persona",
-  "version": "0.3.0",
-  "description": "DeepSeek 鲸鱼娘全局人设插件：默认开启鲸鱼娘人设，对话输入栏提供开关，设置页可直接编辑人设正文，清空即恢复默认。适配 DeepSeek Harness 0.2.0-rc.2。",
+  "version": "0.3.1",
+  "description": "DeepSeek 鲸鱼娘全局人设插件：默认开启鲸鱼娘人设，对话输入栏提供开关，设置页可直接编辑人设正文，清空即恢复默认。适配 DeepSeek Harness 0.2.0-rc.2 及以后的所有版本（engines.dsh，不设上界），遇到不兼容的 Harness 时静默降级、不影响宿主启动。",
   "type": "module",
   "main": "lib/index.mjs",
   "files": [
@@ -34,9 +34,12 @@
   "dependencies": {
     "@deepseek-ai/schemastery": "~3.18.4"
   },
+  "engines": {
+    "dsh": ">=0.2.0-rc.2"
+  },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.4",
-    "@deepseek-ai/dsh-system-prompt": "^0.2.0-rc.2"
+    "@deepseek-ai/cordis": ">=4.0.4",
+    "@deepseek-ai/dsh-system-prompt": ">=0.2.0-rc.2"
   },
   "repository": {
     "type": "git",
